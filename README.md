@@ -4,12 +4,12 @@ A self-hosted diary. Write each entry as text, record voice notes, or both; voic
 
 It runs on your own accounts: the app on a Cloudflare Worker, entries in Supabase, audio in R2. Only the emails you list can sign in. The one outside service is OpenAI, which transcribes the voice notes.
 
-![All entries on desktop, with Insights, tags and the calendar](docs/screenshots/desktop-dark.png)
+![All entries on desktop, with Insights, tags and the calendar](docs/screenshots/desktop-en-dark.png)
 
 <p align="center">
-  <img src="docs/screenshots/mobile-home-dark.png" alt="Home on a phone" width="280">
+  <img src="docs/screenshots/mobile-home-en-dark.png" alt="Home on a phone" width="280">
   &nbsp;&nbsp;
-  <img src="docs/screenshots/mobile-entry-dark.png" alt="An entry with its voice note and transcript on a phone" width="280">
+  <img src="docs/screenshots/mobile-entry-en-dark.png" alt="An entry with its voice note and transcript on a phone" width="280">
 </p>
 
 - **TanStack Start** (routes in `src/routes`, server functions in `src/server`, session middleware in `src/start.ts`) with TanStack Query, built by Vite and run as a Cloudflare Worker
