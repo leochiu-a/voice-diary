@@ -101,3 +101,16 @@ test("Done saves and goes back to reading the saved text", async () => {
   expect(screen.queryByRole("textbox", { name: "Entry" })).toBeNull();
   expect(screen.getByText("風很大，浪也很大")).toBeTruthy();
 });
+
+test("the phone's Record bar steps aside while the keyboard is up", () => {
+  show();
+  const bar = () =>
+    screen.getAllByRole("button", { name: "Record a voice note" }).at(-1)!.closest(".bottom-0")!;
+  const field = screen.getByRole("textbox", { name: "Entry" });
+
+  fireEvent.focus(field);
+  expect(bar().classList).toContain("max-md:hidden");
+
+  fireEvent.blur(field);
+  expect(bar().classList).not.toContain("max-md:hidden");
+});

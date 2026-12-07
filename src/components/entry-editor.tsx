@@ -16,6 +16,7 @@ import { bodyQuery } from "@/lib/entry-bodies";
 import { appendParagraph } from "@/lib/entry-body";
 import { formatEntryDate } from "@/lib/format";
 import { useRefresh } from "@/lib/queries";
+import { cn } from "@/lib/utils";
 import { type LocalVoiceNote, type TranscriptOutcome, voiceNotes } from "@/lib/voice-notes";
 import { deleteRecording, saveEntry } from "@/server/entries";
 import { Button } from "@/components/ui/button";
@@ -71,6 +72,8 @@ export function EntryEditor({
   // The text as last saved, which reading shows.
   const [body, setBody] = useState(entry.body);
   const [recorderBar, setRecorderBar] = useState<HTMLDivElement | null>(null);
+  // A text field has focus, so on a phone the keyboard is up.
+  const [typing, setTyping] = useState(false);
   const [recorderPopover] = useState(createRecorderPopover);
   const bodyRef = useRef<HTMLTextAreaElement>(null);
 
@@ -222,6 +225,8 @@ export function EntryEditor({
                 save(event.currentTarget, false);
               }
             }}
+            onFocus={(event) => setTyping(event.target.matches("input, textarea"))}
+            onBlur={() => setTyping(false)}
             className="flex flex-col"
           >
             <EntryDatePicker value={date} onChange={setDate} />
@@ -341,11 +346,17 @@ export function EntryEditor({
           </div>
 
           {/* While writing, at the foot of the screen over the content. The
-              recorder's sheet opens in it too, centered over the entry. */}
+              recorder's sheet opens in it too, centered over the entry.
+              Hidden on phones while the keyboard is up: iOS keeps fixed
+              elements where they were before the keyboard opened, so the
+              bar would float over the text or hide behind the keys. */}
           {editing && (
             <div
               ref={setRecorderBar}
-              className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center pt-3 pb-[max(env(safe-area-inset-bottom),1.5rem)] max-md:fixed max-md:[&_svg]:size-5"
+              className={cn(
+                "pointer-events-none absolute inset-x-0 bottom-0 z-10 flex justify-center pt-3 pb-[max(env(safe-area-inset-bottom),1.5rem)] max-md:fixed max-md:[&_svg]:size-5",
+                typing && "max-md:hidden",
+              )}
             >
               <div className="pointer-events-auto">
                 <VoiceRecorder
