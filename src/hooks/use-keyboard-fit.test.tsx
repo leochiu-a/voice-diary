@@ -53,6 +53,18 @@ test("on a phone, the page fits above the keyboard and lets go when it closes", 
   expect(style.transform).toBe("");
 });
 
+test("the page scrolls back to the top once the keyboard closes", () => {
+  const viewport = fakeViewport();
+  const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+  render(<Page />);
+
+  viewport.move({ height: 400, offsetTop: 120 });
+  expect(scrollTo).not.toHaveBeenCalled();
+
+  viewport.move({ height: screenHeight, offsetTop: 0 });
+  expect(scrollTo).toHaveBeenCalledWith(0, 0);
+});
+
 test("a pinch zoom leaves the page alone", () => {
   const viewport = fakeViewport();
   const { getByTestId } = render(<Page />);

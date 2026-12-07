@@ -16,6 +16,7 @@ export function useKeyboardFit(ref: RefObject<HTMLElement | null>) {
     if (!viewport || !element) return;
     const phone = window.matchMedia(PHONE_QUERY);
     const { style } = element;
+    let wasKeyboard = false;
 
     function fit() {
       if (!viewport) return;
@@ -23,6 +24,10 @@ export function useKeyboardFit(ref: RefObject<HTMLElement | null>) {
         phone.matches &&
         Math.abs(viewport.scale - 1) < 0.01 &&
         Math.round(viewport.height) < document.documentElement.clientHeight;
+      // iOS leaves the page scrolled by as far as it slid up for the keyboard,
+      // which would show an empty strip under the page once it's back.
+      if (wasKeyboard && !keyboard) window.scrollTo(0, 0);
+      wasKeyboard = keyboard;
       style.position = keyboard ? "fixed" : "";
       style.inset = keyboard ? "0 0 auto" : "";
       style.height = keyboard ? `${viewport.height}px` : "";
