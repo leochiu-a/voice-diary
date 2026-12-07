@@ -347,9 +347,8 @@ export function EntryEditor({
 
           {/* While writing, at the foot of the screen over the content. The
               recorder's sheet opens in it too, centered over the entry.
-              Hidden on phones while the keyboard is up: iOS keeps fixed
-              elements where they were before the keyboard opened, so the
-              bar would float over the text or hide behind the keys. */}
+              Hidden on phones while the keyboard is up, leaving the little
+              room above it to the text. */}
           {editing && (
             <div
               ref={setRecorderBar}

@@ -1,11 +1,12 @@
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, notFound, useNavigate } from "@tanstack/react-router";
-import { Suspense } from "react";
+import { Suspense, useRef } from "react";
 import { EntryEditor } from "@/components/entry-editor";
 import { EntryMenu } from "@/components/entry-menu";
 import { EntryPager, ListPosition } from "@/components/entry-pager";
 import { EntryPreview } from "@/components/entry-preview";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useKeyboardFit } from "@/hooks/use-keyboard-fit";
 import { type FilterSearch, filterSearch, readFilter } from "@/lib/journal-filter";
 import { entryQuery, promptsQuery, useRefresh } from "@/lib/queries";
 import { deleteEntry } from "@/server/entries";
@@ -46,6 +47,8 @@ function Entry() {
   const { entry, tagSuggestions, recordings } = useSuspenseQuery(entryQuery(id, date)).data;
   const refresh = useRefresh();
   const navigate = useNavigate();
+  const pageRef = useRef<HTMLElement>(null);
+  useKeyboardFit(pageRef);
 
   async function remove() {
     await deleteEntry({ data: entry.id });
@@ -54,7 +57,7 @@ function Entry() {
   }
 
   return (
-    <main className="relative flex h-svh min-w-0 flex-1 flex-col bg-background">
+    <main ref={pageRef} className="relative flex h-svh min-w-0 flex-1 flex-col bg-background">
       <EntryEditor
         // Another entry starts over rather than keeping this one's edits.
         key={entry.id}
